@@ -1,0 +1,5 @@
+00:00  MPLS 与 MPLS VPN
+00:38  第一节 · 标签与 MPLS 基本概念
+01:35  第二节 · LDP 与标签转发
+02:39  第三节 · MPLS VPN 架构
+03:34  第四节 · RD、RT 与 MP-BGP

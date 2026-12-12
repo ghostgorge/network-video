@@ -1,0 +1,107 @@
+1
+00:00:02,800 --> 00:00:11,246
+同一个功能，华为和思科的命令往往长得不一样。
+会了一家，另一家怎么快速上手？
+
+2
+00:00:11,296 --> 00:00:19,742
+好消息是：两家的思路几乎完全一致
+差别主要在关键词，以及几处默认行为
+
+3
+00:00:19,792 --> 00:00:28,865
+这一集把最常用的命令并排对照：
+基础操作、交换、路由、安全与查看
+
+4
+00:00:32,700 --> 00:00:44,098
+进入配置模式：华为是 system-view
+思科是 configure terminal
+退出一级，华为用 quit，思科用 exit
+
+5
+00:00:44,148 --> 00:00:53,534
+保存配置：华为 save；思科 write
+或者 copy running-config startup-config
+
+6
+00:00:53,584 --> 00:01:05,217
+查看配置：华为 display current-configuration
+思科 show running-config。
+华为的 display，基本都对应思科的 show
+
+7
+00:01:05,267 --> 00:01:23,953
+删除一条配置：华为在命令前加 undo，思科加 no。记住这四对：
+system-view 对 configure terminal
+display 对 show，undo 对 no，save 对 write
+
+8
+00:01:27,800 --> 00:01:46,799
+创建 VLAN：华为 vlan batch 10 20，思科 vlan 10。接入口：
+华为 port link-type access 加 port default vlan
+思科 switchport mode access 加 switchport access vlan
+
+9
+00:01:46,849 --> 00:02:04,568
+Trunk：华为 port link-type trunk 加 allow-pass
+思科 switchport mode trunk 加 allowed vlan。
+注意默认行为：华为 Trunk 默认只放行 VLAN 1，思科默认放行所有 VLAN
+
+10
+00:02:04,618 --> 00:02:18,419
+三层网关：华为叫 VLANIF，interface Vlanif 10
+思科叫 SVI，interface vlan 10
+
+11
+00:02:18,469 --> 00:02:31,878
+生成树：华为默认 MSTP，思科默认 PVST+
+每个 VLAN 一棵树。两家设备互联时，要特别注意生成树模式的兼容
+
+12
+00:02:35,700 --> 00:02:45,818
+静态路由：华为 ip route-static
+思科 ip route，后面都是目的网段、掩码和下一跳
+
+13
+00:02:45,868 --> 00:03:02,934
+OSPF：华为在区域视图里用 network 宣告
+思科在 router ospf 下用 network 加 area 参数
+也常在接口下直接写 ip ospf 1 area 0
+
+14
+00:03:02,984 --> 00:03:14,460
+BGP：两家都是 bgp 加 AS 号。
+华为的 peer 对应思科的 neighbor
+as-number 对应 remote-as
+
+15
+00:03:14,510 --> 00:03:31,994
+数值也不同：华为静态 60、OSPF 10；思科静态 1、
+OSPF 110。概念一样，叫法不同：华为叫优先级，思科叫管理距离
+
+16
+00:03:35,833 --> 00:03:50,600
+ACL：华为 acl 3000 下写 rule
+接口下用 traffic-filter 调用；思科用编号或命名 ACL
+接口下用 ip access-group 调用
+
+17
+00:03:50,650 --> 00:04:04,843
+NAT 出口：华为在出接口执行 nat outbound
+思科要先给接口标记 inside 和 outside
+再用 ip nat inside source list，加上 overload
+
+18
+00:04:04,893 --> 00:04:15,742
+常用查看：路由表、接口摘要、OSPF 邻居
+华为的 display 和思科的 show 一一对应
+
+19
+00:04:15,792 --> 00:04:29,018
+小结：思路一致，关键词不同。抓住 display 对 show、
+undo 对 no，再记住几处默认行为的差异，两家就能自由切换
+
+20
+00:04:29,068 --> 00:04:35,581
+下一集对比篇：OSPF 和 IS-IS

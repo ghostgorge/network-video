@@ -1,0 +1,5 @@
+00:00  考点 · 安全/VPN/QoS/IPv6
+00:28  第一节 · 安全：ACL、NAT、防火墙、AAA
+01:56  第二节 · VPN：MPLS VPN 与 IPsec
+03:08  第三节 · QoS 与组播
+04:24  第四节 · IPv6 与小结
